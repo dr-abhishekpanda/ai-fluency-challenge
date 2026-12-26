@@ -125,6 +125,8 @@ footer p{margin:0 0 8px}footer strong{color:var(--ink)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.pv,.go,.btn{display:none}}
+
+.hint{font-style:italic;margin:-4px 0 14px}
 </style>
 </head>
 <body>
@@ -163,13 +165,13 @@ const DAYS=[
   fields:[["d1task","The task I picked","For example: a checklist for ward handover"],["d1ask","One question the AI asked that I had forgotten to mention","For example: how many patients does one nurse hand over?"]],
   caution:"An answer that fits better can still be wrong. Don't use any dose, number or reference from it until you have checked it. That is Day 4."}},
 {n:2,date:"2026-12-27",name:"Plan It",
- am:{title:"Which Job Stays With You?",kind:"mcq",
-  q:"Four jobs are waiting on your desk. Which one should you keep entirely for yourself?",
-  o:["Turn my rough notes on hand hygiene into a one-page handout","Find the haemoglobin cut-off for anaemia in pregnancy, for a slide","Decide whether a feverish child in casualty can go home","Draft the agenda for Tuesday's staff meeting"],
-  p:["Notes into a handout","Hb cut-off in pregnancy","Can this child go home?","Agenda for Tuesday"],
+ am:{title:"Which Job Is Riskiest to Hand Over?",kind:"mcq",
+  q:"Out of the following four jobs, which one is the riskiest to hand to AI, even if you plan to check the output?",
+  hint:"In which one are you least likely to notice a mistake?",
+  o:["Draft home-care advice for a child with fever","List possible diagnoses for a patient I saw today","Summarise a new guideline released last week","Turn my notes into a slide deck for a seminar presentation"],
+  p:["Advice for a child with fever","List of possible diagnoses","Summary of a new guideline","Slide deck from my notes"],
   a:2,
-  why:"Sending a sick child home needs an examination, and a person who answers for the decision. A and D suit AI well, because you know the subject and can judge the draft. B sits in between: AI can point you to a source, but the source decides. WHO lowered the second-trimester cut-off to 10.5 g/dL in 2024, so an outdated figure can easily turn up.",
-  src:[["WHO guideline on haemoglobin cutoffs, 2024","https://www.who.int/publications-detail-redirect/9789240088542"]]},
+  why:"The riskiest mistake is the one you miss even when you check. B may look the riskiest, but you saw the patient, so you can judge the list. You also know how to manage a fever, and the slides come from your own notes. The guideline in C is new to you. Its summary can leave out a line or change a number, and nothing on the screen will look wrong. So let AI show you where to look, then read that part yourself."},
  pm:{title:"Sort Five of Your Own Jobs",
   intro:"Good use of AI starts before the first prompt. List five jobs you do every week and sort them by asking two questions: if this goes wrong, who gets hurt? And can I judge the answer myself?",
   steps:["Write five jobs below and choose who does each one.","Pick one job marked \"AI drafts, I check\" and match it to a tool.","<b>General chatbot</b> (ChatGPT, Gemini, Claude): drafting, rewording, ideas.","<b>Tool that answers from your own files</b> (such as Gemini Notebook, earlier called NotebookLM): questions about a guideline or a set of notes.","<b>The source itself</b> (PubMed, the guideline, the formulary): any fact, dose or reference."],
@@ -287,7 +289,7 @@ function habits(d){
 }
 function mcq(d){
  const m=d.am,v=S.a[d.n],dn=v!==undefined;
- return `<p class="q">${m.q}</p><form id="mf" data-n="${d.n}" class="${dn?"done":""}">${m.o.map((o,i)=>`<label class="opt ${dn?(i===m.a?"r":i===v?"x":""):""}"><input type="radio" name="m${d.n}" id="m${d.n}-${i}" value="${i}" ${dn?"disabled":""} ${v===i?"checked":""}><i>${"ABCD"[i]}</i><span>${o}</span></label>`).join("")}${dn?"":`<div class="go"><button class="btn p" type="submit">Lock my answer</button><span id="mm" role="status">You get one try.</span></div>`}</form>${dn?`<div class="fb ${v===m.a?"":"no"}" role="status"><p><strong>${v===m.a?"Right, 1 point.":`The best answer is ${"ABCD"[m.a]}.`}</strong> ${m.why}</p>${m.src?`<p>Source: ${m.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(", ")}</p>`:""}</div>`:""}`;
+ return `<p class="q">${m.q}</p>${m.hint?`<p class="hint">Hint: ${m.hint}</p>`:""}<form id="mf" data-n="${d.n}" class="${dn?"done":""}">${m.o.map((o,i)=>`<label class="opt ${dn?(i===m.a?"r":i===v?"x":""):""}"><input type="radio" name="m${d.n}" id="m${d.n}-${i}" value="${i}" ${dn?"disabled":""} ${v===i?"checked":""}><i>${"ABCD"[i]}</i><span>${o}</span></label>`).join("")}${dn?"":`<div class="go"><button class="btn p" type="submit">Lock my answer</button><span id="mm" role="status">You get one try.</span></div>`}</form>${dn?`<div class="fb ${v===m.a?"":"no"}" role="status"><p><strong>${v===m.a?"Right, 1 point.":`The best answer is ${"ABCD"[m.a]}.`}</strong> ${m.why}</p>${m.src?`<p>Source: ${m.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(", ")}</p>`:""}</div>`:""}`;
 }
 const copyBox=(id,l,t)=>`<div class="copy"><h4>${l}</h4><pre id="${id}">${esc(t)}</pre><button class="btn" type="button" data-copy="${id}">Copy</button> <span role="status"></span></div>`;
 function diy(d){
