@@ -357,7 +357,7 @@ if($("pv")){const o=[["Before it starts",Date.parse("2026-12-25T18:00:00+05:30")
  $("pv").addEventListener("change",e=>{fake=+e.target.value;cur=pick();draw()})}
 cur=pick();draw();$("nosave").hidden=saved;
 if(document.documentElement.dataset.live&&isSecureContext&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-if(location.protocol==="file:"&&$("dl"))$("dl").hidden=true;
+if(location.protocol==="file:"&&$("dl"))$("dl").closest("p").hidden=true;
 }
 </script>
 </body>
