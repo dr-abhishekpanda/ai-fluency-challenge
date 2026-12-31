@@ -11,5 +11,6 @@ Each day has a two-minute morning self-assessment and a 10-minute evening task. 
 | `index.html` | The whole page, with its text, styles, fonts and script inside |
 | `sw.js` | Keeps an offline copy after the first visit |
 | `og.png` | The picture shown when the link is shared |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 Plan, Say, Check and Own are adapted from the [AI Fluency Framework](https://aifluencyframework.org/) © 2025 Rick Dakan, Joseph Feller and Anthropic, under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This page is shared under the same licence.
